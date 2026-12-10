@@ -1,3 +1,4 @@
+import process from 'node:process'
 import nodemailer from 'nodemailer'
 
 export interface Options {
@@ -22,7 +23,7 @@ export function send(opts: Options) {
   const mailOptions = {
     from: process.env.NUXT_EMAIL_USER,
     to,
-    subject: subject || 'MySigMail Email Preview',
+    subject: subject || 'Vue Email Preview',
   }
 
   const options = {

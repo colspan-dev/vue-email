@@ -1,21 +1,15 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  srcDir: '.',
+  compatibilityDate: '2026-12-10',
+  devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
   postcss: {
     plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
+      '@tailwindcss/postcss': {},
     },
   },
   modules: [
     '@element-plus/nuxt',
     'nuxt-svgo',
   ],
-  vite: {
-    define: {
-      'process.env': {
-        VSCODE_TEXTMATE_DEBUG: false,
-      },
-    },
-  },
 })

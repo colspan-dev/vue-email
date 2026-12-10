@@ -4,7 +4,7 @@ const subject = ref('')
 const text = ref('')
 const to = ref('')
 
-export function useState() {
+export function useEmailPreviewState() {
   return {
     html,
     vue,

@@ -1,8 +1,8 @@
 import type { Component } from 'vue'
-import { createApp, createSSRApp, h } from 'vue'
-import { renderToString } from '@vue/server-renderer'
-import pretty from 'pretty'
 import { convert } from 'html-to-text'
+import pretty from 'pretty'
+import { createApp, createSSRApp, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 
 const DOCTYPE = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">'
 const VUE_FRAGMENT_MARKERS_RE = /<!--\[-->|<!--\]-->/g

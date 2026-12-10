@@ -1,5 +1,6 @@
 {
-  "name": "@mysigmail/vue-email-client",
+  "name": "@colspan/vue-email-client",
+  "type": "module",
   "private": true,
   "scripts": {
     "build": "nuxt build",
@@ -8,41 +9,42 @@
     "preview": "nuxt preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "postinstall": "nuxt prepare"
-  },
-  "devDependencies": {
-    "@antfu/eslint-config": "^0.39.5",
-    "@nuxt/devtools": "latest",
-    "@types/node": "^18",
-    "@types/nodemailer": "^6.4.8",
-    "@types/prettier": "^2.7.3",
-    "autoprefixer": "^10.4.14",
-    "eslint": "^8.43.0",
-    "lint-staged": "^13.2.2",
-    "nodemailer": "^6.9.3",
-    "nuxt": "^3.5.2",
-    "nuxt-svgo": "^3.1.0",
-    "postcss": "^8.4.24",
-    "simple-git-hooks": "^2.8.1",
-    "tailwindcss": "^3.3.2"
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@element-plus/nuxt": "^1.0.5",
-    "@mysigmail/vue-email-components": "file:../components",
-    "@vueuse/core": "^10.2.1",
-    "element-plus": "^2.3.7",
-    "html-to-text": "^9.0.5",
+    "@colspan/vue-email-components": "link:../components",
+    "@element-plus/nuxt": "^1.2.1",
+    "@vueuse/core": "^15.1.0",
+    "element-plus": "^2.14.9",
+    "html-to-text": "^10.0.1",
     "pretty": "^2.0.0",
-    "sass": "^1.63.6",
-    "shiki": "^0.14.2"
+    "sass": "^1.109.0",
+    "shiki": "^4.6.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/html-to-text": "^9.0.4",
+    "@types/node": "^24.19.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pretty": "^2.0.3",
+    "lint-staged": "^17.7.0",
+    "nodemailer": "^10.6.6",
+    "nuxt": "^4.7.1",
+    "nuxt-svgo": "^5.3.6",
+    "postcss": "^8.5.34",
+    "simple-git-hooks": "^2.14.0",
+    "tailwindcss": "^4.3.5",
+    "vue-tsc": "^3.4.1"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged",
+    "commit-msg": "pnpm commitlint --edit $1"
   },
   "lint-staged": {
     "*.{ts,vue}": [
       "eslint --fix"
     ]
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged",
-    "commit-msg": "pnpm commitlint --edit $1"
   }
 }

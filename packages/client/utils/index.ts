@@ -1,7 +1,7 @@
-import { renderToString as rts } from 'vue/server-renderer'
 import type { Component } from 'vue'
+import VueEmail from '@colspan/vue-email-components'
 import { createApp } from 'vue'
-import VueEmail from '@mysigmail/vue-email-components'
+import { renderToString as rts } from 'vue/server-renderer'
 
 export function renderInIframe(el: HTMLDivElement, component: Component) {
   const iframe = document.createElement('iframe')

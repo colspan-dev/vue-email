@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LogoSvg from '@/assets/svg/logo-black.svg'
+import LogoSvg from '@/assets/svg/colspan.svg'
 
 const route = useRoute()
 
@@ -43,10 +43,12 @@ const year = new Date().getFullYear()
         </nav>
       </div>
       <div class="sidebar__footer flex flex-col shrink-0 gap-1 h-12 my-2">
-        <a href="https://mysigmail.com?ref=vue-email" target="_blank">
-          <LogoSvg class="w-[60px]" :font-controlled="false" />
+        <a href="https://colspan.dev" target="_blank" rel="noopener" aria-label="Colspan">
+          <LogoSvg class="h-4" :font-controlled="false" aria-hidden="true" />
         </a>
-        <span class="text-xs _text-slate-400">©{{ year }} • Anton Reshetov</span>
+        <span class="text-xs _text-slate-400">
+          by <a href="https://mysigmail.com" target="_blank" rel="noopener" class="underline underline-offset-2">MySigMail</a> · © {{ year }}
+        </span>
       </div>
     </nav>
     <main class="container pl-60 m-auto h-[calc(100vh_-_5rem)]">

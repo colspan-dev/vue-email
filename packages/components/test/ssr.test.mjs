@@ -49,8 +49,7 @@ const Template = defineComponent({
             href: props.ctaUrl,
             target: '_blank',
           }, () => props.ctaUrl),
-        ]),
-      )
+        ]))
   },
 })
 

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { FormInstance } from 'element-plus'
-import { useState } from '@/composables'
 import GitHubSvg from '@/assets/svg/github.svg'
+import { useEmailPreviewState } from '@/composables'
 
 const router = useRouter()
 const route = useRoute()
 
-const { html, to, subject } = useState()
+const { html, to, subject } = useEmailPreviewState()
 
 const view = ref()
 const showDialog = ref(false)
@@ -27,7 +27,7 @@ const formRules = {
 }
 
 async function submitForm() {
-  if (!formRef)
+  if (!formRef.value)
     return
   await formRef.value?.validate((valid) => {
     if (valid)
@@ -59,7 +59,9 @@ async function onSend() {
 }
 
 watch(view, () => {
-  router.push({ query: { view: view.value } })
+  router.push({
+    query: { view: view.value },
+  })
 }, {
   immediate: true,
 })
@@ -73,10 +75,10 @@ watch(route, (v) => {
   <div class="flex items-center gap-4 w-full justify-center">
     <div>
       <ElRadioGroup v-model="view">
-        <ElRadioButton label="desktop">
+        <ElRadioButton value="desktop">
           Desktop
         </ElRadioButton>
-        <ElRadioButton label="source">
+        <ElRadioButton value="source">
           Source
         </ElRadioButton>
       </ElRadioGroup>
@@ -112,7 +114,7 @@ watch(route, (v) => {
       </div>
     </DevOnly>
     <div class="absolute flex gap-2 right-0 m-3">
-      <a href="https://github.com/mysigmail/vue-email" target="_blank">
+      <a href="https://github.com/colspan-dev/vue-email" target="_blank">
         <GitHubSvg class="w-[24px]" :font-controlled="false" />
       </a>
     </div>
