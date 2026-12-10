@@ -114,7 +114,7 @@ watch(route, (v) => {
       </div>
     </DevOnly>
     <div class="absolute flex gap-2 right-0 m-3">
-      <a href="https://github.com/mysigmail/vue-email" target="_blank">
+      <a href="https://github.com/colspan-dev/vue-email" target="_blank">
         <GitHubSvg class="w-[24px]" :font-controlled="false" />
       </a>
     </div>
