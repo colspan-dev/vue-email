@@ -1,20 +1,23 @@
 <script setup lang="ts">
-import { getHighlighter, setCDN } from 'shiki'
 import pretty from 'pretty'
+import { createHighlighterCore } from 'shiki/core'
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
+import html from 'shiki/langs/html.mjs'
+import palenight from 'shiki/themes/material-theme-palenight.mjs'
 
 const props = defineProps<{
   code: string
 }>()
 
-setCDN('/shiki/')
-
-const highlighter = await getHighlighter({
-  theme: 'material-theme-palenight',
-  langs: ['html'],
+const highlighter = await createHighlighterCore({
+  themes: [palenight],
+  langs: [html],
+  engine: createJavaScriptRegexEngine(),
 })
 
 const source = computed(() => highlighter.codeToHtml(pretty(props.code), {
   lang: 'html',
+  theme: 'material-theme-palenight',
 }))
 </script>
 

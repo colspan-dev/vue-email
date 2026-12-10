@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import dts from 'vite-plugin-dts'
+import dts from 'unplugin-dts/vite'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   build: {
@@ -10,10 +10,19 @@ export default defineConfig({
       fileName: 'index',
     },
     rollupOptions: {
-      external: ['vue', '@vue/server-renderer', 'html-to-text', 'pretty'],
+      external: [
+        'vue',
+        'vue/server-renderer',
+        'html-to-text',
+        'pretty',
+      ],
       output: {
+        exports: 'named',
         globals: {
-          vue: 'Vue',
+          'vue': 'Vue',
+          'vue/server-renderer': 'VueServerRenderer',
+          'html-to-text': 'htmlToText',
+          'pretty': 'pretty',
         },
       },
     },
@@ -21,8 +30,9 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      rollupTypes: true,
-      copyDtsFiles: true,
+      processor: 'vue',
+      include: ['src/**/*.ts', 'src/**/*.vue'],
+      bundleTypes: true,
     }),
   ],
   resolve: {

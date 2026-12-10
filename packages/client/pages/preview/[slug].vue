@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { convert } from 'html-to-text'
 import { useClipboard } from '@vueuse/core'
-import { renderInIframe, renderToString } from '@/utils'
-import { useState } from '@/composables'
+import { convert } from 'html-to-text'
 import CopySvg from '@/assets/svg/copy.svg'
+import { useEmailPreviewState } from '@/composables'
+import { renderInIframe, renderToString } from '@/utils'
 
 type Source = 'vue' | 'html' | 'text'
 
@@ -14,7 +14,7 @@ const slug = route.params.slug
 const view = computed(() => route.query.view)
 const tab = ref<Source>('vue')
 
-const { html, text, vue } = useState()
+const { html, text, vue } = useEmailPreviewState()
 
 function onCopy() {
   const source = {

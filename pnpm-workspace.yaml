@@ -1,2 +1,4 @@
 packages:
   - 'packages/*'
+
+useNodeVersion: 24.24.0
